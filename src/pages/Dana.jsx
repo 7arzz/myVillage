@@ -8,9 +8,14 @@ import {
 } from "lucide-react";
 import { villageData } from "../data/data.js";
 import { motion } from "framer-motion";
+import { useSEO } from "../hooks/useSEO";
 
 export default function Dana() {
   const { budget } = villageData;
+  useSEO(
+    "Dana Desa",
+    `Transparansi alokasi dan realisasi Dana Desa ${villageData.name} tahun ${budget.year}. Total anggaran ${budget.total} dengan tingkat serapan ${budget.absorptionRate}.`
+  );
 
   const container = {
     hidden: { opacity: 0 },

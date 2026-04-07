@@ -4,9 +4,14 @@ import * as Icons from "lucide-react";
 import villageImg from "../assets/village.jpg";
 import { ArrowRight, Star, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useSEO } from "../hooks/useSEO";
 
 export default function Home() {
   const { stats, news } = villageData;
+  useSEO(
+    "Beranda",
+    `Portal resmi Desa ${villageData.name}. Temukan informasi penduduk, dana desa, berita terkini, dan layanan administrasi — semua dalam satu tempat.`
+  );
 
   const container = {
     hidden: { opacity: 0 },

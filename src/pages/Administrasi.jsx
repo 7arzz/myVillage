@@ -10,9 +10,14 @@ import {
 import { Link } from "react-router-dom";
 import { villageData } from "../data/data.js";
 import { motion } from "framer-motion";
+import { useSEO } from "../hooks/useSEO";
 
 export default function Administrasi() {
   const { administrasi } = villageData;
+  useSEO(
+    "Layanan Administrasi",
+    `Panduan layanan administrasi Desa ${villageData.name}: prosedur dan syarat pembuatan KTP, Kartu Keluarga (KK), surat pengantar SKCK, dan dokumen kependudukan lainnya.`
+  );
 
   const container = {
     hidden: { opacity: 0 },

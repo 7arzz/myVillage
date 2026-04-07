@@ -1,10 +1,15 @@
 import { Search, Calendar, Tag, ChevronRight, XCircle } from "lucide-react";
 import { villageData } from "../data/data.js";
 import { useState, useMemo } from "react";
+import { useSEO } from "../hooks/useSEO";
 
 
 export default function Berita() {
   const { news } = villageData;
+  useSEO(
+    "Berita & Pengumuman",
+    `Berita terkini, pengumuman, dan kegiatan Desa ${villageData.name}. Ikuti perkembangan program pertanian, infrastruktur, teknologi, dan pemberdayaan masyarakat.`
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Semua");
 

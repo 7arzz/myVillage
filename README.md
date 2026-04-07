@@ -12,6 +12,7 @@
 - [Cara Menjalankan](#-cara-menjalankan)
 - [Halaman & Navigasi](#-halaman--navigasi)
 - [Konfigurasi Data Desa](#-konfigurasi-data-desa)
+- [Konfigurasi SEO](#-konfigurasi-seo)
 - [Kontribusi](#-kontribusi)
 
 ---
@@ -186,6 +187,119 @@ export const villageData = {
 ```
 
 > **Tips:** Cukup edit nilai di `data.js` — tidak perlu menyentuh file halaman sama sekali. Semua perubahan akan langsung tampil di seluruh aplikasi.
+
+---
+
+## 🔍 Konfigurasi SEO
+
+Proyek ini sudah dilengkapi sistem SEO lengkap. Ada **3 tempat** yang perlu Anda sesuaikan:
+
+---
+
+### 1️⃣ Meta Tag Global — `index.html`
+
+File ini mengatur SEO dasar yang berlaku untuk seluruh situs (Open Graph, Twitter Card, JSON-LD).
+
+```html
+<!-- index.html -->
+
+<!-- Ganti judul dan deskripsi utama situs -->
+<title>MyVillage — Portal Informasi Desa Digital</title>
+<meta name="description" content="Deskripsi singkat situs Anda (maks. 160 karakter)..." />
+<meta name="keywords"    content="kata kunci, desa digital, nama desa, ..." />
+
+<!-- Ganti URL setelah situs di-deploy -->
+<link rel="canonical" href="https://URL-DESA-ANDA.id/" />
+
+<!-- Gambar pratinjau saat link dibagikan ke WhatsApp/Facebook -->
+<meta property="og:image" content="https://URL-DESA-ANDA.id/og-image.png" />
+
+<!-- Informasi desa untuk mesin pencari (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@type": "GovernmentOrganization",
+  "name": "Nama Desa Anda",          ← Ganti ini
+  "url": "https://URL-DESA-ANDA.id", ← Ganti ini
+  "address": {
+    "streetAddress": "Alamat...",    ← Ganti ini
+    "postalCode": "00000"            ← Ganti ini
+  },
+  "contactPoint": {
+    "telephone": "+62-xxx-xxxx",     ← Ganti ini
+    "email": "email@desa.id"         ← Ganti ini
+  }
+}
+</script>
+```
+
+---
+
+### 2️⃣ Judul & Deskripsi Per Halaman — `src/pages/*.jsx`
+
+Setiap halaman memiliki judul dan deskripsi sendiri yang muncul di tab browser dan hasil pencarian Google.
+Ubah teks di dalam pemanggilan `useSEO(...)` di masing-masing file halaman:
+
+| File Halaman | Baris yang Diubah |
+| --- | --- |
+| `src/pages/Home.jsx` | `useSEO("Beranda", "deskripsi...")` |
+| `src/pages/Profil.jsx` | `useSEO("Profil Desa", "deskripsi...")` |
+| `src/pages/Penduduk.jsx` | `useSEO("Data Penduduk", "deskripsi...")` |
+| `src/pages/Dana.jsx` | `useSEO("Dana Desa", "deskripsi...")` |
+| `src/pages/Berita.jsx` | `useSEO("Berita & Pengumuman", "deskripsi...")` |
+| `src/pages/Administrasi.jsx` | `useSEO("Layanan Administrasi", "deskripsi...")` |
+| `src/pages/Kontak.jsx` | `useSEO("Kontak Desa", "deskripsi...")` |
+
+**Contoh — mengubah deskripsi halaman Beranda:**
+
+```jsx
+// src/pages/Home.jsx
+useSEO(
+  "Beranda",                          // ← Judul halaman (tampil di tab browser)
+  "Deskripsi singkat halaman ini..."  // ← Deskripsi (tampil di Google, maks. 160 karakter)
+);
+```
+
+Hasil di tab browser:
+```
+Beranda | MyVillage — Portal Informasi Desa Digital
+```
+
+> **Tips:** Deskripsi yang baik berisi kata kunci spesifik, informatif, dan tidak lebih dari 160 karakter.
+
+---
+
+### 3️⃣ Sitemap & Robots — `/public`
+
+#### `public/sitemap.xml`
+Daftarkan semua URL halaman agar Google tahu halaman mana yang harus di-crawl:
+
+```xml
+<url>
+  <loc>https://URL-DESA-ANDA.id/administrasi</loc>  <!-- Ganti URL base -->
+  <lastmod>2024-04-07</lastmod>                       <!-- Tanggal update terakhir -->
+  <changefreq>monthly</changefreq>                    <!-- Seberapa sering halaman berubah -->
+  <priority>0.9</priority>                            <!-- Prioritas (0.1 – 1.0) -->
+</url>
+```
+
+#### `public/robots.txt`
+Pastikan URL sitemap sudah benar:
+
+```
+Sitemap: https://URL-DESA-ANDA.id/sitemap.xml  ← Ganti URL ini
+```
+
+---
+
+### 🗂 Ringkasan File SEO
+
+| File | Fungsi |
+| --- | --- |
+| `index.html` | Meta tag global, Open Graph, Twitter Card, JSON-LD |
+| `src/hooks/useSEO.js` | Hook untuk judul & deskripsi dinamis per halaman |
+| `src/pages/*.jsx` | Pemanggilan `useSEO()` di setiap halaman |
+| `public/sitemap.xml` | Peta semua URL untuk mesin pencari |
+| `public/robots.txt` | Izin crawl & lokasi sitemap |
 
 ---
 

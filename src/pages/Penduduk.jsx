@@ -9,9 +9,14 @@ import {
 import { villageData } from "../data/data.js";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useSEO } from "../hooks/useSEO";
 
 export default function Penduduk() {
   const { stats } = villageData;
+  useSEO(
+    "Data Penduduk",
+    `Data kependudukan Desa ${villageData.name}: total ${stats[0]?.value ?? ""} jiwa, struktur usia, profil sosial ekonomi, dan visualisasi demografi warga desa.`
+  );
 
   const demographicItems = [
     {

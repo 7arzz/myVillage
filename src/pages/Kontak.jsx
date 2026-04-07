@@ -9,9 +9,14 @@ import {
 } from "lucide-react";
 import { villageData } from "../data/data.js";
 import { useState } from "react";
+import { useSEO } from "../hooks/useSEO";
 
 export default function Kontak() {
   const { contacts } = villageData;
+  useSEO(
+    "Kontak Desa",
+    `Hubungi Desa ${villageData.name}: ${contacts.address}. Telepon ${contacts.phone}, email ${contacts.email}. Jam pelayanan Senin–Jumat 08:00–16:00 WIB.`
+  );
   const [isSent, setIsSent] = useState(false);
   const [formData, setFormData] = useState({
     name: "",

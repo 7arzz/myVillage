@@ -1,8 +1,13 @@
 import { Shield, Target, Award, PlayCircle } from "lucide-react";
 import { villageData } from "../data/data.js";
+import { useSEO } from "../hooks/useSEO";
 
 export default function Profil() {
   const { vision, mission } = villageData;
+  useSEO(
+    "Profil Desa",
+    `Profil resmi Desa ${villageData.name}: visi, misi, sejarah, dan informasi perangkat desa. Didirikan tahun 1928 dengan nilai gotong royong dan kemandirian.`
+  );
 
   return (
     <div

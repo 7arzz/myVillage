@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://myvillage.desa.id/sitemap.xml
+
+# Crawl-delay (optional, be kind to small servers)
+Crawl-delay: 5
