@@ -96,7 +96,7 @@ export default function Kontak() {
         </p>
       </header>
 
-      <section style={{ display: "flex", gap: "64px", marginBottom: "80px" }}>
+      <section className="flex-responsive-large" style={{ gap: "64px", marginBottom: "80px", alignItems: "stretch" }}>
         <div style={{ flex: 1 }}>
           <h2 style={{ marginBottom: "32px" }}>
             Informasi <span className="text-gradient">Kontak</span>
@@ -256,6 +256,7 @@ export default function Kontak() {
                 </p>
 
                 <form
+                  className="contact-form"
                   onSubmit={handleSubmit}
                   style={{
                     display: "grid",
@@ -437,8 +438,8 @@ export default function Kontak() {
 
       <style>{`
         @media (max-width: 1024px) {
-          section { flex-direction: column !important; }
-          form { grid-template-columns: 1fr !important; }
+          .flex-responsive-large { flex-direction: column !important; }
+          .contact-form { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </div>

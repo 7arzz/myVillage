@@ -124,7 +124,7 @@ export default function Profil() {
           padding: "60px 40px",
         }}
       >
-        <div style={{ display: "flex", gap: "60px", alignItems: "center" }}>
+        <div className="flex-responsive" style={{ gap: "60px" }}>
           <div style={{ flex: 1 }}>
             <h2 style={{ marginBottom: "24px" }}>
               Sejarah <span className="text-gradient">Singkat</span>
@@ -155,9 +155,9 @@ export default function Profil() {
             </div>
 
             <div
+              className="flex-responsive"
               style={{
                 marginTop: "40px",
-                display: "flex",
                 gap: "32px",
                 borderTop: "1px solid var(--border)",
                 paddingTop: "40px",
@@ -284,11 +284,7 @@ export default function Profil() {
         </div>
       </section>
 
-      <style>{`
-        @media (max-width: 868px) {
-          section { flex-direction: column !important; }
-        }
-      `}</style>
+
     </div>
   );
 }

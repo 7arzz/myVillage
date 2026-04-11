@@ -3,12 +3,11 @@ import { villageData } from "../data/data.js";
 import { useState, useMemo } from "react";
 import { useSEO } from "../hooks/useSEO";
 
-
 export default function Berita() {
   const { news } = villageData;
   useSEO(
     "Berita & Pengumuman",
-    `Berita terkini, pengumuman, dan kegiatan Desa ${villageData.name}. Ikuti perkembangan program pertanian, infrastruktur, teknologi, dan pemberdayaan masyarakat.`
+    `Berita terkini, pengumuman, dan kegiatan Desa ${villageData.name}. Ikuti perkembangan program pertanian, infrastruktur, teknologi, dan pemberdayaan masyarakat.`,
   );
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Semua");
@@ -34,7 +33,6 @@ export default function Berita() {
     "UMKM",
   ];
 
-
   return (
     <div style={{ paddingBottom: "100px" }}>
       <header style={{ marginBottom: "60px", textAlign: "center" }}>
@@ -47,7 +45,7 @@ export default function Berita() {
 
         <p
           style={{
-            color: "white",
+            color: "var(--text-muted)",
             fontSize: "1.2rem",
             maxWidth: "600px",
             margin: "0 auto",
@@ -58,7 +56,10 @@ export default function Berita() {
         </p>
       </header>
 
-      <section style={{ display: "flex", gap: "40px", marginBottom: "80px" }}>
+      <section
+        className="flex-responsive-large"
+        style={{ gap: "40px", marginBottom: "80px", alignItems: "stretch" }}
+      >
         <div style={{ flex: 2 }}>
           {/* Main Feed */}
           <div
@@ -71,7 +72,7 @@ export default function Berita() {
                 searchQuery === "" ? (
                   <div
                     key={item.id}
-                    className="glass-card"
+                    className="glass-card main-article"
                     style={{
                       display: "flex",
                       overflow: "hidden",
@@ -79,7 +80,9 @@ export default function Berita() {
                       height: "400px",
                     }}
                   >
-                    <div style={{ flex: 1, height: "100%", overflow: "hidden" }}>
+                    <div
+                      style={{ flex: 1, height: "100%", overflow: "hidden" }}
+                    >
                       <img
                         src={item.image}
                         alt={item.title}
@@ -163,7 +166,7 @@ export default function Berita() {
                 ) : (
                   <div
                     key={item.id}
-                    className="glass-card"
+                    className="glass-card sub-article"
                     style={{
                       display: "flex",
                       overflow: "hidden",
@@ -240,36 +243,34 @@ export default function Berita() {
                 ),
               )
             ) : (
-
-            <div
-              className="glass-card"
-              style={{
-                padding: "80px 24px",
-                textAlign: "center",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: "16px",
-              }}
-            >
-              <XCircle size={48} style={{ color: "var(--text-muted)" }} />
-              <h3>Berita tidak ditemukan</h3>
-              <p style={{ color: "var(--text-muted)" }}>
-                Coba gunakan kata kunci lain atau pilih kategori yang berbeda.
-              </p>
-              <button
-                className="btn btn-outline"
-                onClick={() => {
-                  setSearchQuery("");
-                  setSelectedCategory("Semua");
+              <div
+                className="glass-card"
+                style={{
+                  padding: "80px 24px",
+                  textAlign: "center",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: "16px",
                 }}
               >
-                Reset Filter
-              </button>
-            </div>
-          )}
+                <XCircle size={48} style={{ color: "var(--text-muted)" }} />
+                <h3>Berita tidak ditemukan</h3>
+                <p style={{ color: "var(--text-muted)" }}>
+                  Coba gunakan kata kunci lain atau pilih kategori yang berbeda.
+                </p>
+                <button
+                  className="btn btn-outline"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setSelectedCategory("Semua");
+                  }}
+                >
+                  Reset Filter
+                </button>
+              </div>
+            )}
           </div>
-
         </div>
 
         <div style={{ flex: 1 }}>
@@ -284,7 +285,6 @@ export default function Berita() {
                 placeholder="Cari berita..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-
                 style={{
                   width: "100%",
                   padding: "12px 16px 12px 48px",
@@ -344,7 +344,6 @@ export default function Berita() {
                 </span>
               ))}
             </div>
-
           </div>
 
           <div
@@ -390,9 +389,11 @@ export default function Berita() {
 
       <style>{`
         @media (max-width: 1024px) {
-          section { flex-direction: column !important; }
+          .flex-responsive-large { flex-direction: column !important; }
           .sidebar { order: -1; }
           .main-article { flex-direction: column !important; height: auto !important; }
+          .sub-article { flex-direction: column !important; height: auto !important; }
+          .sub-article > div:first-child { width: 100% !important; height: 200px !important; }
         }
       `}</style>
     </div>

@@ -184,10 +184,10 @@ export default function Home() {
       {/* Featured News Section */}
       <section className="section">
         <div
+          className="flex-responsive"
           style={{
-            display: "flex",
             justifyContent: "space-between",
-            alignItems: "center",
+            gap: "24px",
             marginBottom: "60px",
           }}
         >
@@ -340,8 +340,8 @@ export default function Home() {
             Suara dan aspirasi Anda adalah kunci pendorong kemajuan desa kita. 
             Sampaikan masukan, ide, atau pengaduan secara langsung.
           </p>
-          <div style={{ display: "flex", gap: "20px", justifyContent: "center" }}>
-            <Link to="/kontak">
+          <div className="flex-responsive" style={{ gap: "20px", justifyContent: "center" }}>
+            <Link to="/kontak" style={{ width: "100%" }}>
               <button
                 className="btn btn-primary"
                 style={{ padding: "16px 40px", fontSize: "1.1rem" }}

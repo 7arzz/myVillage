@@ -353,7 +353,6 @@ p {
   }
 }
 
-/* Animation Classes */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -364,6 +363,37 @@ p {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Flex Responsive Utilities */
+.flex-responsive {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 868px) {
+  .flex-responsive {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .btn {
+    width: 100%;
+  }
+  .navbar-container {
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+  .nav-links-wrapper {
+    overflow-x: auto;
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+}
+
 
 /* Input Fields */
 input,
@@ -394,8 +424,9 @@ textarea:focus {
   backdrop-filter: blur(12px);
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  overflow: hidden;
+  overflow-x: auto;
   box-shadow: var(--shadow-lg);
+  -webkit-overflow-scrolling: touch;
 }
 
 table {

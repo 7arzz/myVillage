@@ -250,12 +250,12 @@ export default function Dana() {
         style={{ overflow: "hidden" }}
       >
         <div
+          className="flex-responsive"
           style={{
             padding: "32px 40px",
             borderBottom: "1px solid var(--border)",
-            display: "flex",
             justifyContent: "space-between",
-            alignItems: "center",
+            gap: "24px",
             background: "rgba(0,0,0,0.01)",
           }}
         >

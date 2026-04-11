@@ -40,7 +40,8 @@ export default function Navbar() {
         left: 0,
         right: 0,
         zIndex: 1000,
-        height: "80px",
+        minHeight: "80px",
+        padding: "10px 0",
         background: "var(--bg-nav)",
         backdropFilter: "blur(20px)",
         WebkitBackdropFilter: "blur(20px)",
@@ -50,7 +51,7 @@ export default function Navbar() {
       }}
     >
       <div
-        className="container"
+        className="container navbar-container"
         style={{
           display: "flex",
           alignItems: "center",
@@ -91,7 +92,7 @@ export default function Navbar() {
         </Link>
 
         <div
-          className="nav-links"
+          className="nav-links nav-links-wrapper"
           style={{
             display: "flex",
             gap: "4px",

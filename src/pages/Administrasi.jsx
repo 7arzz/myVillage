@@ -67,7 +67,7 @@ export default function Administrasi() {
           <motion.div
             variants={itemAnim}
             key={item.id}
-            className="glass-card"
+            className="glass-card admin-card-grid"
             style={{
               padding: "48px",
               display: "grid",
@@ -293,7 +293,7 @@ export default function Administrasi() {
 
       <style>{`
         @media (max-width: 1024px) {
-          .glass-card { grid-template-columns: 1fr !important; gap: 40px !important; }
+          .admin-card-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
         }
       `}</style>
     </div>
