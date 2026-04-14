@@ -405,6 +405,17 @@ export default function Dana() {
         .table-row:hover td {
           background: rgba(99, 102, 241, 0.03) !important;
         }
+        @media (max-width: 1024px) {
+          .glass-card { padding: 32px !important; }
+        }
+        @media (max-width: 768px) {
+          th, td { padding-left: 20px !important; padding-right: 20px !important; }
+          .flex-responsive { padding: 24px !important; }
+        }
+        @media (max-width: 480px) {
+          .glass-card { padding: 24px !important; }
+          header h1 { font-size: 2rem !important; }
+        }
       `}</style>
     </div>
   );

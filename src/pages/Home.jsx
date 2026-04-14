@@ -33,7 +33,7 @@ export default function Home() {
         style={{
           textAlign: "center",
           position: "relative",
-          minHeight: "90vh",
+          minHeight: "min(90vh, 600px)",
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -44,7 +44,7 @@ export default function Home() {
           borderRadius: "var(--radius-xl)",
           color: "white",
           margin: "0 0 80px 0",
-          padding: "120px 24px 80px",
+          padding: "clamp(80px, 15vh, 120px) 24px 80px",
           boxShadow: "var(--shadow-xl)",
           overflow: "hidden"
         }}

@@ -290,9 +290,7 @@ export default function Berita() {
                   padding: "12px 16px 12px 48px",
                   borderRadius: "10px",
                   border: "1px solid var(--border)",
-                  background: "var(--bg-page)",
                   fontSize: "0.9rem",
-                  color: "white",
                 }}
               />
               <Search
@@ -390,10 +388,14 @@ export default function Berita() {
       <style>{`
         @media (max-width: 1024px) {
           .flex-responsive-large { flex-direction: column !important; }
-          .sidebar { order: -1; }
           .main-article { flex-direction: column !important; height: auto !important; }
           .sub-article { flex-direction: column !important; height: auto !important; }
-          .sub-article > div:first-child { width: 100% !important; height: 200px !important; }
+          .sub-article > div:first-child { width: 100% !important; height: 250px !important; }
+        }
+        @media (max-width: 768px) {
+          .main-article h2 { font-size: 1.75rem !important; }
+          .main-article p { font-size: 1rem !important; }
+          .sub-article > div:first-child { height: 200px !important; }
         }
       `}</style>
     </div>

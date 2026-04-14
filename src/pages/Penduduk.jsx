@@ -325,6 +325,17 @@ export default function Penduduk() {
           border-color: var(--primary);
           background: var(--bg-card);
         }
+        @media (max-width: 1024px) {
+          .grid-cols-2 { gap: 32px !important; }
+        }
+        @media (max-width: 768px) {
+          .glass-card { padding: 32px !important; }
+        }
+        @media (max-width: 480px) {
+          .glass-card { padding: 24px !important; }
+          .list-item { padding: 16px !important; gap: 16px !important; }
+          .list-item:hover { transform: none; }
+        }
       `}</style>
     </div>
   );
