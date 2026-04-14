@@ -75,8 +75,8 @@ export default function Kontak() {
   ];
 
   return (
-    <div style={{ paddingBottom: "100px" }}>
-      <header style={{ marginBottom: "80px", textAlign: "center" }}>
+    <div className="container" style={{ paddingBottom: "100px", paddingTop: "20px" }}>
+      <header style={{ marginBottom: "60px", textAlign: "center" }}>
         <div className="badge badge-primary" style={{ marginBottom: "16px" }}>
           Hubungi Kami
         </div>
@@ -84,6 +84,7 @@ export default function Kontak() {
           Layanan <span className="text-gradient">Aduan & Aspirasi</span>
         </h1>
         <p
+          className="contact-subtitle"
           style={{
             color: "var(--text-muted)",
             fontSize: "1.2rem",
@@ -96,18 +97,19 @@ export default function Kontak() {
         </p>
       </header>
 
-      <section className="flex-responsive-large" style={{ gap: "64px", marginBottom: "80px", alignItems: "stretch" }}>
+      <section className="flex-responsive-large contact-main-section" style={{ gap: "64px", marginBottom: "80px", alignItems: "stretch" }}>
         <div style={{ flex: 1 }}>
           <h2 style={{ marginBottom: "32px" }}>
             Informasi <span className="text-gradient">Kontak</span>
           </h2>
           <div
+            className="contact-grid"
             style={{ display: "grid", gridTemplateColumns: "1fr", gap: "24px" }}
           >
             {contactOptions.map((item, idx) => (
               <div
                 key={idx}
-                className="glass-card"
+                className="glass-card contact-info-card"
                 style={{
                   padding: "24px",
                   display: "flex",
@@ -116,12 +118,16 @@ export default function Kontak() {
                 }}
               >
                 <div
+                  className="contact-icon-wrapper"
                   style={{
                     padding: "16px",
                     borderRadius: "16px",
                     background: "var(--bg-page)",
                     color: item.color,
                     border: `1px solid var(--border)`,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center"
                   }}
                 >
                   {item.icon}
@@ -138,7 +144,7 @@ export default function Kontak() {
                   >
                     {item.label}
                   </h4>
-                  <p style={{ fontWeight: 700, fontSize: "1.05rem" }}>
+                  <p style={{ fontWeight: 700, fontSize: "1.05rem", color: "var(--text-main)" }}>
                     {item.value}
                   </p>
                 </div>
@@ -147,53 +153,38 @@ export default function Kontak() {
           </div>
 
           <div
+            className="social-section"
             style={{
               marginTop: "48px",
               borderTop: "1px solid var(--border)",
               paddingTop: "48px",
             }}
           >
-            <h3 style={{ fontSize: "1.25rem", marginBottom: "16px" }}>
+            <h3 style={{ fontSize: "1.25rem", marginBottom: "24px" }}>
               Ikuti Media Sosial Kami
             </h3>
-            <div style={{ display: "flex", gap: "16px" }}>
+            <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
               <button
-                className="btn btn-outline"
-                style={{
-                  padding: "12px",
-                  borderRadius: "12px",
-                  background: "var(--bg-card)",
-                }}
+                className="btn btn-outline social-btn"
+                aria-label="Facebook"
               >
                 <Send size={20} />
               </button>
               <button
-                className="btn btn-outline"
-                style={{
-                  padding: "12px",
-                  borderRadius: "12px",
-                  background: "var(--bg-card)",
-                }}
+                className="btn btn-outline social-btn"
+                aria-label="Instagram"
               >
                 <Send size={20} />
               </button>
               <button
-                className="btn btn-outline"
-                style={{
-                  padding: "12px",
-                  borderRadius: "12px",
-                  background: "var(--bg-card)",
-                }}
+                className="btn btn-outline social-btn"
+                aria-label="Twitter"
               >
                 <Send size={20} />
               </button>
               <button
-                className="btn btn-outline"
-                style={{
-                  padding: "12px",
-                  borderRadius: "12px",
-                  background: "var(--bg-card)",
-                }}
+                className="btn btn-outline social-btn"
+                aria-label="Share"
               >
                 <Share2 size={20} />
               </button>
@@ -203,11 +194,12 @@ export default function Kontak() {
 
         <div style={{ flex: 1.2 }}>
           <div
-            className="glass-card"
+            className="glass-card contact-form-card"
             style={{
               padding: "48px",
               background:
                 "linear-gradient(225deg, var(--bg-card), var(--primary-glow))",
+              height: "100%"
             }}
           >
             {isSent ? (
@@ -219,11 +211,16 @@ export default function Kontak() {
                   borderRadius: "16px",
                   border: "1px solid rgba(16, 185, 129, 0.2)",
                   color: "#059669",
+                  height: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center"
                 }}
               >
-                <CheckCircle2 size={48} style={{ marginBottom: "16px" }} />
-                <h3>Terima Kasih!</h3>
-                <p style={{ marginTop: "8px" }}>
+                <CheckCircle2 size={64} style={{ marginBottom: "24px" }} />
+                <h3 style={{ color: "#059669" }}>Terima Kasih!</h3>
+                <p style={{ marginTop: "8px", color: "#065f46" }}>
                   Pesan Anda telah disiapkan untuk dikirim ke email desa.
                   Silakan lanjutkan di aplikasi email Anda.
                 </p>
@@ -231,9 +228,10 @@ export default function Kontak() {
                   className="btn btn-outline"
                   onClick={() => setIsSent(false)}
                   style={{
-                    marginTop: "24px",
+                    marginTop: "32px",
                     color: "#059669",
                     borderColor: "#059669",
+                    background: "white"
                   }}
                 >
                   Kirim Pesan Lain
@@ -264,88 +262,30 @@ export default function Kontak() {
                     gap: "24px",
                   }}
                 >
-                  <div
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "8px",
-                    }}
-                  >
-                    <label
-                      style={{
-                        fontSize: "0.85rem",
-                        fontWeight: 700,
-                        color: "white",
-                      }}
-                    >
-                      Nama Lengkap
-                    </label>
+                  <div className="form-group">
+                    <label>Nama Lengkap</label>
                     <input
                       required
                       type="text"
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
-                      placeholder={`${villageData.name} Residents`}
-                      style={{
-                        padding: "12px 16px",
-                        borderRadius: "8px",
-                        border: "1px solid var(--border)",
-                        background: "var(--bg-page)",
-                        color: "white",
-                      }}
+                      placeholder="Masukkan nama Anda"
                     />
                   </div>
-                  <div
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "8px",
-                    }}
-                  >
-                    <label
-                      style={{
-                        fontSize: "0.85rem",
-                        fontWeight: 700,
-                        color: "white",
-                      }}
-                    >
-                      Email Aktif
-                    </label>
+                  <div className="form-group">
+                    <label>Email Aktif</label>
                     <input
                       required
                       type="email"
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder={`warga@${villageData.name.toLowerCase().replace(/\s/g, "")}.desa.id`}
-                      style={{
-                        padding: "12px 16px",
-                        borderRadius: "8px",
-                        border: "1px solid var(--border)",
-                        background: "var(--bg-page)",
-                        color: "white",
-                      }}
+                      placeholder="email@contoh.com"
                     />
-
                   </div>
-                  <div
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "8px",
-                      gridColumn: "span 2",
-                    }}
-                  >
-                    <label
-                      style={{
-                        fontSize: "0.85rem",
-                        fontWeight: 700,
-                        color: "white",
-                      }}
-                    >
-                      Subjek Pesan
-                    </label>
+                  <div className="form-group full-width">
+                    <label>Subjek Pesan</label>
                     <input
                       required
                       type="text"
@@ -353,32 +293,10 @@ export default function Kontak() {
                       value={formData.subject}
                       onChange={handleChange}
                       placeholder="Keperluan Administrasi / Aduan Warga"
-                      style={{
-                        padding: "12px 16px",
-                        borderRadius: "8px",
-                        border: "1px solid var(--border)",
-                        background: "var(--bg-page)",
-                        color: "white",
-                      }}
                     />
                   </div>
-                  <div
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "8px",
-                      gridColumn: "span 2",
-                    }}
-                  >
-                    <label
-                      style={{
-                        fontSize: "0.85rem",
-                        fontWeight: 700,
-                        color: "white",
-                      }}
-                    >
-                      Isi Pesan
-                    </label>
+                  <div className="form-group full-width">
+                    <label>Isi Pesan</label>
                     <textarea
                       required
                       rows="5"
@@ -386,24 +304,17 @@ export default function Kontak() {
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Tuliskan pesan lengkap Anda di sini..."
-                      style={{
-                        padding: "12px 16px",
-                        borderRadius: "8px",
-                        border: "1px solid var(--border)",
-                        background: "var(--bg-page)",
-                        resize: "none",
-                        color: "white",
-                      }}
+                      style={{ resize: "none" }}
                     ></textarea>
                   </div>
-                  <div style={{ gridColumn: "span 2" }}>
+                  <div className="full-width">
                     <button
                       type="submit"
                       className="btn btn-primary"
                       style={{
                         width: "100%",
-                        padding: "14px",
-                        fontSize: "1.05rem",
+                        padding: "16px",
+                        fontSize: "1.1rem",
                       }}
                     >
                       Kirim Pesan Sekarang <Send size={18} />
@@ -418,11 +329,12 @@ export default function Kontak() {
 
       {/* Map Section */}
       <section
-        className="glass-card"
+        className="glass-card map-container"
         style={{
           height: "450px",
           overflow: "hidden",
           borderRadius: "var(--radius-lg)",
+          marginTop: "40px"
         }}
       >
         <iframe
@@ -433,13 +345,52 @@ export default function Kontak() {
           allowFullScreen={true}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
+          title="Lokasi Kantor Desa"
         ></iframe>
       </section>
 
       <style>{`
+        .form-group {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .form-group label {
+          font-size: 0.85rem;
+          font-weight: 700;
+          color: var(--text-main);
+        }
+        .full-width {
+          grid-column: span 2;
+        }
+        .social-btn {
+          padding: 12px;
+          border-radius: 12px;
+          background: var(--bg-card);
+        }
+
         @media (max-width: 1024px) {
-          .flex-responsive-large { flex-direction: column !important; }
+          .flex-responsive-large { 
+            flex-direction: column !important; 
+            gap: 48px !important;
+          }
           .contact-form { grid-template-columns: 1fr !important; }
+          .full-width { grid-column: span 1; }
+          .contact-form-card { padding: 32px !important; }
+        }
+
+        @media (max-width: 768px) {
+          .container { paddingTop: 100px !important; }
+          header h1 { font-size: 2.25rem !important; }
+          .contact-subtitle { font-size: 1rem !important; }
+          .contact-info-card { 
+            padding: 16px !important; 
+            gap: 16px !important;
+          }
+          .contact-icon-wrapper { padding: 12px !important; }
+          .contact-icon-wrapper svg { width: 20px; height: 20px; }
+          .contact-form-card { padding: 24px !important; }
+          .map-container { height: 300px !important; }
         }
       `}</style>
     </div>

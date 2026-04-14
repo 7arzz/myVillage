@@ -29,7 +29,7 @@ export default function MainLayout({ children }) {
 
       <Navbar />
 
-      <main style={{ marginTop: "80px", flex: 1, zIndex: 1 }}>
+      <main style={{ marginTop: "100px", flex: 1, zIndex: 1 }}>
         <AnimatePresence mode="wait">
           <motion.div
             key={pathname}
@@ -38,7 +38,7 @@ export default function MainLayout({ children }) {
             exit={{ opacity: 0, y: -30 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="container"
-            style={{ padding: "40px 24px" }}
+            style={{ padding: "60px 24px" }}
           >
             {children}
           </motion.div>

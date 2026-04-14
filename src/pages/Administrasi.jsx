@@ -33,8 +33,8 @@ export default function Administrasi() {
   };
 
   return (
-    <div style={{ paddingBottom: "100px" }}>
-      <header style={{ marginBottom: "80px", textAlign: "center" }}>
+    <div className="admin-wrapper">
+      <header className="admin-header">
         <span className="badge badge-primary" style={{ marginBottom: "20px" }}>
           Pusat Layanan Terpadu
         </span>
@@ -67,15 +67,7 @@ export default function Administrasi() {
           <motion.div
             variants={itemAnim}
             key={item.id}
-            className="glass-card admin-card-grid"
-            style={{
-              padding: "48px",
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "64px",
-              position: "relative",
-              overflow: "hidden",
-            }}
+            className="glass-card admin-card-grid admin-card"
           >
             {/* Index number accent */}
             <div
@@ -174,17 +166,7 @@ export default function Administrasi() {
               </div>
             </div>
 
-            <div
-              style={{
-                background: "rgba(0,0,0,0.015)",
-                padding: "48px",
-                borderRadius: "var(--radius-md)",
-                border: "1px solid var(--border)",
-                boxShadow: "inset 0 0 20px rgba(0,0,0,0.01)",
-                position: "relative",
-                zIndex: 1,
-              }}
-            >
+            <div className="admin-steps-container">
               <h3
                 style={{
                   fontSize: "0.9rem",
@@ -263,11 +245,8 @@ export default function Administrasi() {
         ))}
       </motion.section>
 
-      <section
-        style={{ marginTop: "80px", textAlign: "center" }}
-        className="glass-card"
-      >
-        <div style={{ padding: "60px 40px" }}>
+      <section className="glass-card admin-faq-section">
+        <div className="admin-faq-content">
           <h2 style={{ marginBottom: "20px" }}>Ada Pertanyaan Khusus?</h2>
           <p
             style={{
@@ -292,8 +271,39 @@ export default function Administrasi() {
       </section>
 
       <style>{`
+        .admin-wrapper { padding-bottom: 100px; }
+        .admin-header { margin-bottom: 80px; text-align: center; }
+        .admin-card {
+          padding: 48px;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 64px;
+          position: relative;
+          overflow: hidden;
+        }
+        .admin-steps-container {
+          background: rgba(0,0,0,0.015);
+          padding: 48px;
+          border-radius: var(--radius-md);
+          border: 1px solid var(--border);
+          box-shadow: inset 0 0 20px rgba(0,0,0,0.01);
+          position: relative;
+          z-index: 1;
+        }
+        .admin-faq-section { margin-top: 80px; text-align: center; }
+        .admin-faq-content { padding: 60px 40px; }
+
         @media (max-width: 1024px) {
-          .admin-card-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+          .admin-card { grid-template-columns: 1fr !important; gap: 40px !important; }
+        }
+        @media (max-width: 768px) {
+          .admin-wrapper { padding-bottom: 60px; }
+          .admin-header { margin-bottom: 40px; }
+          .admin-card { padding: 24px; gap: 32px !important; }
+          .admin-steps-container { padding: 24px; }
+          .admin-faq-section { margin-top: 40px; }
+          .admin-faq-content { padding: 32px 20px; }
+          .admin-card-number { top: -10px !important; right: -5px !important; font-size: 8rem !important; }
         }
       `}</style>
     </div>
